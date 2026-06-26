@@ -15,6 +15,10 @@ export type Product = {
   accent: string;
 };
 
+export type InquiryStatus = "new" | "contacted" | "quoted" | "won" | "lost";
+
+export type InquirySource = "website";
+
 export type ContactFormPayload = {
   name: string;
   company?: string;
@@ -22,13 +26,26 @@ export type ContactFormPayload = {
   phone?: string;
   country?: string;
   product?: ProductCategoryName | "";
-  message?: string;
+  quantity?: string;
+  message: string;
 };
 
-export type InquiryStatus = "new" | "contacted" | "quoted" | "closed";
-
-export type InquiryRecord = ContactFormPayload & {
+export type Inquiry = {
   id: string;
+  name: string;
+  company: string | null;
+  email: string;
+  phone: string | null;
+  country: string | null;
+  product: string | null;
+  quantity: string | null;
+  message: string;
   status: InquiryStatus;
-  createdAt: string;
+  source: InquirySource;
+  created_at: string;
+  updated_at: string;
 };
+
+export type InquiryInsert = Omit<Inquiry, "id" | "created_at" | "updated_at">;
+
+export type InquiryRecord = Inquiry;
